@@ -1,6 +1,6 @@
 # Approximating the covering radius of lonely-runner zonotopes is Pi_2-hard in the weak sense
 
-Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.0 (<date to be filled at release>). Not peer reviewed; no human expert has read this paper.
+Author: Vico Bonfioli (GitHub: ElVec1o). Version 1.0.0 (2026-12-23). Not peer reviewed; no human expert has read this paper.
 Licence: code Apache-2.0, paper and text CC-BY-4.0 (see `LICENSE.md`).
 
 ## What this is
