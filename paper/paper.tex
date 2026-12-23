@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\emergencystretch=4em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\ML}{\operatorname{ML}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+
+\title[Covering radii of lonely-runner zonotopes]{Approximating the covering radius of lonely-runner zonotopes is $\Pi_2$-hard in the weak sense}
+\author{Vico Bonfioli}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+For positive integers $V=\{v_1,\dots,v_n\}$ let $\ML_\forall(V)=\min_s\max_t\min_i\dist{tv_i+s_i}$, with $\dist{\cdot}$ the distance to the nearest integer. The quantity $\frac12-\ML_\forall(V)$ is half the covering radius of the lattice zonotope of the shifted Lonely Runner Conjecture. We show that the covering radii of a class of lattice zonotopes are, up to exponentially small error, values of $\ML_\forall$ of explicit speed sets, and deduce from the sup-norm case of a theorem of Haviv and Regev (which rests on the $\Pi_2$-hardness of $\Z_3$-group-colouring of Kr\'al' and Nejedl\'y) that approximating $\frac12-\ML_\forall(V)$ within any factor below $3/2$ is $\Pi_2$-hard. The hardness is weak (speeds of exponential size); membership in $\Pi_2$ is only sketched.
+\end{abstract}
+\maketitle
+\enlargethispage{\baselineskip}
+
+\section{Introduction}
+Let $V=\{v_1,\dots,v_n\}$ be a set of distinct positive integers (speeds) and let $\dist{x}$ denote the distance from $x\in\R$ to the nearest integer. For starting positions $s\in(\R/\Z)^n$ put
+\[
+\ML(V;s)=\max_{t\in\R}\min_{1\le i\le n}\dist{tv_i+s_i},\qquad \ML_\forall(V)=\min_{s}\ML(V;s).
+\]
+The Lonely Runner Conjecture concerns $s=0$. The \emph{shifted} Lonely Runner Conjecture asks whether $\ML_\forall(V)\ge1/(n+1)$ for every set of $n$ distinct speeds; it is attributed in \cite{BCS,Poliakova} to Beck, Ho\c{s}ten and Schymura \cite{BeckHostenSchymura}. One attaches to $V$ a lattice zonotope $Z_V\subset\R^{n-1}$, defined in Section~\ref{sec:geom} (the definition does not need $\gcd V=1$), and $\ML_\forall(V)$ is, up to normalisation, one minus twice its covering radius $\mu(Z_V)$; this is the connection between the lonely runner problem and the covering radii of lattice zonotopes studied by Henze and Malikiosis \cite{HenzeMalikiosis}, Beck, Ho\c{s}ten and Schymura \cite{BeckHostenSchymura} and Cslovjecsek, Malikiosis, Nasz\'odi and Schymura \cite{CMNS}. The shifted conjecture holds for $n\le4$ (as recalled in \cite{BCS}, going back to \cite{ACS25}); it is false for every $n$ with $5\le n\le17$ \cite{BCS} (range as in arXiv version~v4; a secondary source states $n\le16$ for the journal version, which we have not seen) and for every $n\ge95$ \cite{Poliakova}. The smallest counterexample recorded in \cite{BCS} is $\ML_\forall(\{1,2,3,4,5\})=15/94<1/6$.
+
+\smallskip
+\noindent\textbf{Problem.} How hard is it to compute, or to approximate, the covering radius of the lattice zonotope $Z_V$ from the speed set $V$ given in binary? We give a hardness statement in the weak sense; we do not know whether the problem is easy for speeds bounded by a polynomial in the input length.
+
+\medskip
+\noindent\textbf{Results.} Throughout, $\Pi_2$-hardness is hardness for the second level $\Pi_2^{\mathrm P}=\mathrm{coNP}^{\mathrm{NP}}$ of the polynomial hierarchy under polynomial-time many-one reductions, and a promise problem is $\Pi_2$-hard if every language in $\Pi_2^{\mathrm P}$ reduces to it, yes-instances to yes-instances and no-instances to no-instances.
+
+\begin{theorem}\label{thm:main}
+Let $\gamma$ be a rational number with $1\le\gamma<3/2$. The following promise problem is $\Pi_2$-hard, modulo the $\Pi_2$-hardness of $\mathbb Z_3$-group-colouring imported through Theorem~\ref{thm:HRfact}: the input is a set $V$ of distinct positive integers and a rational $s>0$, both in binary; yes-instances satisfy $\frac12-\ML_\forall(V)\le s$ and no-instances satisfy $\frac12-\ML_\forall(V)>\gamma s$. Equivalently, it is $\Pi_2$-hard to approximate the covering radius $\mu(Z_V)=1-2\ML_\forall(V)$ of the lattice zonotope $Z_V$ (normalised as in Section~\ref{sec:geom}) within the factor $\gamma$. The same holds for the covering radius of the zonotope $R[-1,1]^{2c}$ with respect to the lattice $R\Z^{2c}$, for integer matrices $R\in\Z^{c\times2c}$ of rank $c$. Moreover, for $\gamma>1$ the instances have $n=2c$ speeds and an additive, inverse-polynomial gap for $\ML_\forall(V)$ itself.
+\end{theorem}
+\noindent The precise statement is Theorem~\ref{thm:pi2all}. The proof has two ingredients. The first is a universality statement (Theorem~\ref{thm:universal} and Corollary~\ref{cor:zono}): for an integer matrix $B$ with rows that are nonzero and pairwise distinct up to sign, the value $\ML_\forall$ of a $d$-dimensional time with coefficient matrix $B$ is approximated, within $c_B/N$, by $\ML_\forall(V)$ for the speeds $v_i=|\sum_kb_{ik}N^{k-1}|$ with one-dimensional time; the lattice zonotopes covered are exactly those whose Gale dual has no zero row (coloop) and no two rows equal up to sign (these terms are defined after Corollary~\ref{cor:zono}). The second is the $\ell_\infty$ case of the theorem of Haviv and Regev \cite{HavivRegev} on the covering radius of lattices, for which we give an explicit basis (Theorem~\ref{thm:HRfact}); Proposition~\ref{prop:pi2red} turns it into speed sets.
+
+\medskip
+\noindent\textbf{What is not claimed.} (i) The hardness is \emph{weak}: the speeds have magnitude about $N^{c-1}$, exponential in $n$, with polynomial bit length. (ii) We prove $\Pi_2$-hardness, not $\Pi_2$-completeness; membership in $\Pi_2$ is only sketched (Remark~\ref{rem:allmember}). (iii) The gap is multiplicative in $\frac12-\ML_\forall(V)$, that is in the covering radius; for $\ML_\forall(V)$ itself it is additive and inverse-polynomial in $n$ (Remark~\ref{rem:pi2all}); we obtain no relative gap, and no constant additive gap, for $\ML_\forall$. (iv) The proof uses the Haviv--Regev theorem and, through it, the $\Pi_2$-hardness of $\mathbb Z_3$-group-colouring of Kr\'al' and Nejedl\'y \cite{KralNejedly} as black boxes; we read the former (journal version) in full and not the latter. (v) Only the sup norm is used; nothing is said for the Euclidean norm, nothing about the truth of the shifted conjecture, and nothing about $\ML(V)$ for the zero configuration. (vi) Nothing in this paper is formalised in a proof assistant; the proofs have been checked by hand and, for constants, by exact computation (see the disclosure at the end).
+
+\medskip
+\noindent\textbf{Related work.} Kannan reduced the Frobenius problem to the covering radius of certain simplices \cite{Kannan92}. Guruswami, Micciancio and Regev study the covering radius problem for lattices and codes \cite{GMR}, and Bennett and Ly, according to the abstract of \cite{BennettLy}, prove NP-hardness of approximating the covering radius within an explicit factor for large finite $\ell_p$ norms and study a binary variant (we have seen only bibliographic data and abstract-level descriptions of \cite{GMR,BennettLy}). 
+
+\noindent Haviv and Regev \cite{HavivRegev} show that for every large enough $p\le\infty$ the covering radius of a full-rank lattice in the $\ell_p$ norm is $\Pi_2$-hard to approximate within some constant $c_p>1$, with $c_\infty=3/2$; they cite membership in $\Pi_2$, and their result does not cover $p=2$. These results concern the covering radius of a lattice given by a basis, for the unit ball of a norm. For a lattice zonotope $R[-1,1]^n$ the body is determined by the generators that also give the lattice $R\Z^n$; Proposition~\ref{prop:pi2red} shows how an integral lattice of the Haviv--Regev type is turned into such a zonotope at the cost of a factor $1+\eta$ in the radius, and Theorem~\ref{thm:universal} how that zonotope is turned into a speed set. 
+
+\noindent We are not aware of a hardness statement for the covering radius of the zonotopes $Z_V$ in the literature: we found none in \cite{CMNS} (introduction and \S4.2 read), in \cite{BeckHostenSchymura} or in \cite{HenzeMalikiosis} (full texts searched for such statements, not read line by line), and a later paper on the shifted conjecture recalls only Kannan's NP-hardness for general rational polytopes \cite{ACS25}. Gritzmann and Theobald prove NP-hardness of visibility problems with moving viewpoints, with the dimension in the input, and connect them to view-obstruction problems only informally \cite{GritzmannTheobald}. 
+
+\noindent Our searches for later work on the complexity of covering radii of zonotopes were generic and not exhaustive, and we do not claim that no such result exists. The fixed-configuration quantity $\ML(V;0)$ is a different problem, treated elsewhere \cite{NPLonely}.
+
+\section{Geometric form and relation bound}\label{sec:geom}
+For $B\in\Z^{n\times d}$ with nonzero rows (a ``$d$-dimensional time'') put
+\[
+f_B(s)=\max_{y\in\R^d}\min_i\dist{(By)_i+s_i},\qquad \ML^{(d)}_\forall(B)=\min_{s\in(\R/\Z)^n}f_B(s).
+\]
+The maximum exists because $f_B$ is continuous and $\Z^d$-periodic in $y$. For $d=1$ and $B=(v_i)_i$ this is $\ML_\forall(V)$ (with $f_V=f_B$). Negating a row of $B$ together with the corresponding coordinate of $s$ changes nothing, so $\ML^{(d)}_\forall(B)$ is unchanged by negating rows. For a centrally symmetric convex body $K\subset\R^c$ with $0$ in its interior, a lattice $\Lambda\subset\R^c$ and $\|\cdot\|_K$ the gauge of $K$, the covering radius is
+\[
+\mu(K,\Lambda)=\max_{x\in\R^c}\min_{w\in\Lambda}\|w-x\|_K .
+\]
+It is invariant under a common invertible linear map applied to $K$ and $\Lambda$. For $R\in\Z^{c\times n}$ of rank $c$ the body $R[-1,1]^n$ is a lattice zonotope (a centrally symmetric one), and $R\Z^n$ is the lattice in question. For a set $V$ and $G_V\in\Z^{(n-1)\times n}$ of rank $n-1$ with $\ker_\R G_V=\R v$ put
+\[
+Z_V=G_V[0,1]^n,\qquad \mu(Z_V)=\mu\bigl(Z_V-\tfrac12G_V\mathbf 1,\ G_V\Z^n\bigr)=2\,\mu\bigl(G_V[-1,1]^n,\ G_V\Z^n\bigr);
+\]
+by the invariance just noted this does not depend on the choice of $G_V$, and it does not change when $V$ is divided by $\gcd V$. By Proposition~\ref{prop:geomform} below with $d=1$, $\mu(Z_V)=1-2\ML_\forall(V)$. Up to translation and positive scaling, $Z_V$ is the projection of the unit cube along $v$ with the projected lattice. The identity \cite[(4.2)]{CMNS} is the same statement for the zonotope of that paper; that their normalisation agrees with the one just defined we have not re-read, and the second form of Theorem~\ref{thm:main} depends on this identification only.
+
+\begin{proposition}[Geometric form]\label{prop:geomform}
+Let $R\in\Q^{c\times n}$ be a matrix of rank $c$ with $\ker_\R R=B\R^d$. Then
+\[
+\ML^{(d)}_\forall(B)=\tfrac12-\mu\bigl(R[-1,1]^n,R\Z^n\bigr).
+\]
+Equivalently $\ML^{(d)}_\forall(B)=\frac12-\max_{p\in\R^n}\dist_\infty(p,B\R^d+\Z^n)$.
+\end{proposition}
+\begin{proof}
+$\dist{x_i+s_i}\ge\delta$ iff $|x_i-(\frac12-s_i)-z_i|\le\frac12-\delta$ for some $z_i\in\Z$. Hence, with $p=\frac12\mathbf 1-s$ and $X=B\R^d+\Z^n$, $f_B(s)\ge\delta$ iff $\dist_\infty(p,X)\le\frac12-\delta$. As $\Z^n\subseteq X$, $\dist_\infty(p,X)\le\frac12$, so $f_B(s)=\frac12-\dist_\infty(p,X)$ and $\ML^{(d)}_\forall(B)=\frac12-\max_p\dist_\infty(p,X)$. Since $\ker R=B\R^d$, $x\in X$ iff $Rx\in R\Z^n$. For fixed $w\in R\Z^n$, $\min\{\|x-p\|_\infty:Rx=w\}=\|w-Rp\|_{R[-1,1]^n}$, because $\|x-p\|_\infty\le\lambda$ and $R(x-p)=w-Rp$ is solvable iff $w-Rp\in\lambda R[-1,1]^n$. So $\dist_\infty(p,X)=\min_{w\in R\Z^n}\|w-Rp\|_{R[-1,1]^n}$, and $Rp$ ranges over all of $\R^c$ because $R$ has rank $c$; the body $R[-1,1]^n$ has $0$ in its interior for the same reason.
+\end{proof}
+
+\begin{proposition}[Relation bound]\label{prop:relbound}
+If $r\in\Z^n\setminus\{0\}$ and $r^{\top}B=0$, then $\ML^{(d)}_\forall(B)\le\frac12-\frac1{2\|r\|_1}$; in particular $\ML_\forall(V)\le\frac12-\frac1{2\|r\|_1}$ whenever $\sum_ir_iv_i=0$. If $d=n-1$ and $r$ is a primitive integer vector spanning $\{r:r^{\top}B=0\}$, equality holds.
+\end{proposition}
+\begin{proof}
+Choose $s$ with $\sum_ir_is_i\equiv\frac12\sum_ir_i+\frac12\pmod1$ (possible since $r\ne0$). Suppose $\dist{x_i}\ge\delta>\frac12-\frac1{2\|r\|_1}$ for $x_i=(By)_i+s_i$ and all $i$; write $x_i\equiv\frac12+\xi_i$ with $|\xi_i|\le\frac12-\delta$. Then $\sum_ir_ix_i\equiv\sum_ir_is_i$ (as $r^{\top}B=0$), so $\sum_ir_i\xi_i\equiv\frac12\pmod1$, while $|\sum_ir_i\xi_i|\le\|r\|_1(\frac12-\delta)<\frac12$, a contradiction. Hence $f_B(s)\le\frac12-\frac1{2\|r\|_1}$. For equality when $d=n-1$: $B\R^{n-1}=r^\perp$, and as $r$ is primitive $X=\{x:r\cdot x\in\Z\}$; then $\dist_\infty(p,X)=\dist{r\cdot p}/\|r\|_1\le1/(2\|r\|_1)$ with equality for some $p$; apply Proposition~\ref{prop:geomform}.
+\end{proof}
+\noindent For two speeds $a\ne b$ ($r=(b,-a)/\gcd(a,b)$) this gives $\ML_\forall(\{a,b\})=\frac12-\frac{\gcd(a,b)}{2(a+b)}$. It shows that any hardness for $\ML_\forall$ must come from relations that are not controlled by a single short relation.
+
+\section{Universality}\label{sec:univ}
+\begin{theorem}[Universality]\label{thm:universal}
+Let $B=(b_{ik})\in\Z^{n\times d}$ have nonzero rows that are pairwise distinct up to sign. Let $N>2\max_{i,k}|b_{ik}|$ be an integer, and put
+\[
+v_i=\Bigl|\sum_{k=1}^db_{ik}N^{k-1}\Bigr|,\qquad c_B=\max_i\sum_{k<d}|b_{ik}|,\qquad V=\{v_1,\dots,v_n\}.
+\]
+Then the $v_i$ are distinct positive integers and
+\[
+\ML^{(d)}_\forall(B)-\frac{c_B}N\ \le\ \ML_\forall(V)\ \le\ \ML^{(d)}_\forall(B).
+\]
+\end{theorem}
+\noindent The hypotheses are exactly these: integrality of $B$; rows nonzero and pairwise distinct up to sign (so that $V$ has $n$ distinct elements); the base $N$ exceeds twice the largest entry; the precision is $c_B/N$, which does not involve $n$ and vanishes as $N\to\infty$.
+\begin{proof}
+Let $\sigma_i=\sum_kb_{ik}N^{k-1}$. If $\sum_ka_kN^{k-1}=0$ with integers $|a_k|<N$ then all $a_k=0$ (the smallest $k$ with $a_k\ne0$ would give $N\mid a_k$). Applied with $a_k=b_{ik}\mp b_{jk}$, of absolute value at most $2\max|b|<N$, this shows that $\sigma_i\ne0$ and that $\sigma_i=\pm\sigma_j$ forces $b_i=\pm b_j$; so the $v_i=|\sigma_i|$ are distinct positive integers. Replacing a row of $B$ and the corresponding shift by their negatives changes neither $\ML^{(d)}_\forall(B)$ nor $\ML_\forall(V)$, so assume $\sigma_i>0$ for all $i$.
+
+\emph{Upper bound.} For real $t$ put $y=(t,Nt,\dots,N^{d-1}t)$. Then $tv_i=(By)_i$, so $f_V(s)\le f_B(s)$ for every $s$.
+
+\emph{Lower bound.} Let $y^*\in[0,1)^d$ attain $f_B(s)$. Put $t=(y^*_d+j)/N^{d-1}$ with $j=\sum_{l=0}^{d-2}j_lN^l$, $j_l\in\{0,\dots,N-1\}$. Then for $1\le k\le d$
+\[
+N^{k-1}t\equiv\frac{y^*_d+j_0+j_1N+\dots+j_{d-k-1}N^{d-k-1}}{N^{d-k}}\pmod1,
+\]
+and $N^{d-1}t\equiv y^*_d$. Choose $j_0,j_1,\dots$ successively: the digit $j_{d-k-1}$ moves the displayed value in steps of $1/N$ over a full period without changing the congruences of the coordinates fixed earlier, so each $N^{k-1}t$ with $k<d$ can be made to lie within $1/N$ of $y^*_k$ modulo $1$. As the $b_{ik}$ are integers, $|tv_i-(By^*)_i|\le\sum_{k<d}|b_{ik}|/N\le c_B/N$ modulo $1$. Since $\dist{\cdot}$ is $1$-Lipschitz, $f_V(s)\ge f_B(s)-c_B/N$. Take the minimum over $s$.
+\end{proof}
+
+\begin{corollary}[Lattice zonotopes]\label{cor:zono}
+Let $G\in\Z^{c\times n}$ have rank $c$ and suppose that $\ker_\R G$ has a basis $B\in\Z^{n\times(n-c)}$ whose rows are nonzero and pairwise distinct up to sign. Then $\mu(G[-1,1]^n,G\Z^n)=\frac12-\ML^{(n-c)}_\forall(B)$ and, for every integer $L\ge1$, a set $V$ of $n$ positive integers with $\bigl|\frac12-\ML_\forall(V)-\mu(G[-1,1]^n,G\Z^n)\bigr|\le2^{-L}$ is computed in time polynomial in $L$ and the size of $G$. Conversely $\ML_\forall(V)$ is the case $n-c=1$.
+\end{corollary}
+\begin{proof}
+The first identity is Proposition~\ref{prop:geomform} with $R=G$. A kernel basis in $\Z^{n\times(n-c)}$ is computed by integer linear algebra, and Theorem~\ref{thm:universal} with $N\ge2^Lc_B+2\max|b_{ik}|+1$ gives $\mu\le\frac12-\ML_\forall(V)\le\mu+2^{-L}$; the speeds have $O(nL+\log\|B\|)$ bits.
+\end{proof}
+\noindent The hypothesis on the rows is invariant under any invertible change of the kernel basis (rows $b_i,b_j$ become $b_iU,b_jU$). Here the Gale dual is the set of the $n$ rows of the kernel matrix $B$; a zero row means that the corresponding generator is a coloop, i.e.\ lies in no linear dependency, and two rows equal up to sign mean that the two generators form a series pair. The hypothesis excludes both (proportional rows with other ratios are allowed): equal speeds cannot carry different shifts in a set $V$. So the corollary does not say that every lattice zonotope occurs. Up to exponentially small additive error, every dimension $d$ of time, hence every lattice zonotope with no coloop and no two such rows, occurs as an all-starting-positions problem with one-dimensional time.
+
+\begin{remark}[An example]\label{rem:example}
+Let $B$ have the rows $(1,0),(0,1),(1,1)$, so $n=3$, $d=2$ and $c_B=1$. The left kernel is spanned by the primitive vector $r=(1,1,-1)$, so Proposition~\ref{prop:relbound} gives $\ML^{(2)}_\forall(B)=\frac12-\frac1{2\cdot3}=\frac13$, and Theorem~\ref{thm:universal} gives $\frac13-\frac1N\le\ML_\forall(\{1,N,N+1\})\le\frac13$ for every $N\ge3$. Exact evaluation at an explicit rational shift gave the upper bounds $\frac5{18},\frac3{10},\frac{13}{42}$ for $N=4,7,10$ (computed, not proved; the lower bounds were certified only to within $10^{-3}$), all inside the proved interval. The dimension $d$ of time is the number of ``scales'' $1,N,N^2,\dots$ used to encode the rows of $B$, and the error $c_B/N$ is the price of making the $d$ scales independent modulo $1$.
+\end{remark}
+
+\begin{remark}[The case $\gamma<1$]\label{rem:gammaless}
+For $\gamma<1$ the sets of yes- and no-instances of Theorem~\ref{thm:pi2all} would overlap, so it would not be a promise problem; this is why $\gamma\in[1,3/2)$. The case $\gamma=1$ is the decision problem ``$\frac12-\ML_\forall(V)\le s$ or $>s$'' with no gap promise beyond the dichotomy produced by the reduction.
+\end{remark}
+
+\section{The input from Haviv and Regev}\label{sec:HR}
+For a full-rank lattice $\Lambda\subset\R^c$ put $\mu_\infty(\Lambda)=\max_{x\in\R^c}\min_{w\in\Lambda}\|x-w\|_\infty$. The input we use is the case $p=\infty$ of \cite{HavivRegev} (journal version, read in full; the statements used are Lemma~3.1 and Theorem~3.2 there, with $p=\infty$ and the group $\Z_3$). For a graph $\Gamma$ with $c$ edges and signed incidence matrix $C\in\{-1,0,1\}^{c\times k}$ they define the lattice $L_\Gamma=\{x\in\Z^c:x\equiv Cy\pmod3\text{ for some }y\in\Z^k\}$, which is full rank and satisfies $3\Z^c\subseteq L_\Gamma$. A graph $\Gamma$ is \emph{$\Z_3$-colourable} (in the sense of group colouring) if for every labelling $\varphi$ of the edges by elements of $\Z_3$ there is a vertex colouring $\kappa$ with $\kappa(u)-\kappa(v)\ne\varphi(uv)$ on every edge $uv$. Their results give $\mu_\infty(L_\Gamma)\le1$ if $\Gamma$ is $\Z_3$-colourable and $\mu_\infty(L_\Gamma)=3/2$ otherwise, and they conclude that for every $\gamma<3/2$ approximating the covering radius in $\ell_\infty$ within $\gamma$ is $\Pi_2$-hard (they state completeness, citing membership). The $\Pi_2$-hardness of deciding $\Z_3$-colourability is imported by them from Kr\'al' and Nejedl\'y \cite{KralNejedly}, which we did not read. The paper \cite{HavivRegev} does not name the type of reduction; the map from graphs to lattices is an explicit deterministic polynomial-time map, so the hardness holds under polynomial-time many-one reductions as far as the part we read is concerned. They do not write down a basis of $L_\Gamma$; the basis of Theorem~\ref{thm:HRfact} is our own elementary derivation. The dichotomy is checked in the following lemma, which also covers the case where the value is not $\frac32$.
+
+\begin{lemma}\label{lem:muinf3}
+Let $3\Z^c\subseteq L\subseteq\Z^c$ be a lattice and $Y=L/3\Z^c\subseteq\Z_3^c$. If some $\varphi\in\Z_3^c$ satisfies $\forall y\in Y\ \exists i:\ y_i=\varphi_i$, then $\mu_\infty(L)=\frac32$; otherwise $\mu_\infty(L)=1$ if $L\ne\Z^c$ and $\mu_\infty(L)=\frac12$ if $L=\Z^c$.
+\end{lemma}
+\begin{proof}
+For $x\in\R^c$ and $\delta>0$ let $A_i$ be the set of $a\in\Z_3$ with $\mathrm{dist}(x_i-a,3\Z)\ge\delta$. Then $\mathrm{dist}_\infty(x,L)\ge\delta$ iff every $y\in Y$ has some $i$ with $y_i\in A_i$. A short computation on the circle $\R/3\Z$ with the three points $0,1,2$ shows that $|A_i|\ge1$ is possible iff $\delta\le\frac32$ (at $x_i=a+\frac32$), $|A_i|\ge2$ iff $\delta\le1$, and $|A_i|=3$ iff $\delta\le\frac12$. Hence $\mu_\infty(L)\ge\frac32$ iff there are singletons $A_i=\{\varphi_i\}$ with the stated property; $\mu_\infty(L)\ge1$ iff there are sets $A_i$ of size at most $2$ meeting every $y\in Y$, i.e.\ iff $Y\ne\Z_3^c$; and $\mu_\infty\ge\frac12$ always. Finally $\mu_\infty(L)\le\frac32$ because $3\Z^c\subseteq L$.
+\end{proof}
+
+\begin{theorem}[Haviv--Regev for $p=\infty$, with an explicit basis]\label{thm:HRfact}
+There is a deterministic polynomial-time map from graphs $\Gamma$ with $c$ edges to integer matrices $G=\begin{pmatrix}3I_m&-A\\0&I_{c-m}\end{pmatrix}\in\Z^{c\times c}$, with $A\in\{-1,0,1\}^{m\times(c-m)}$ and $0\le m\le c$, such that $\mu_\infty(G\Z^c)\le1$ if $\Gamma$ is $\Z_3$-colourable and $\mu_\infty(G\Z^c)=\frac32$ otherwise. Consequently the promise problem with input such a matrix $G$, yes-instances $\mu_\infty(G\Z^c)\le1$ and no-instances $\mu_\infty(G\Z^c)=\frac32$, is $\Pi_2$-hard under polynomial-time many-one reductions, modulo the $\Pi_2$-hardness of $\Z_3$-group-colouring.
+\end{theorem}
+\begin{proof}
+The values of $\mu_\infty(L_\Gamma)$ for $\Z_3$-colourable graphs are those of Lemma~3.1 of \cite{HavivRegev}. For a graph $\Gamma$ that is not $\Z_3$-colourable the value $\frac32$ follows from Lemma~\ref{lem:muinf3} with $Y=\{Cy\bmod3\}$, because non-colourability says exactly that some labelling $\varphi$ meets every $y\in Y$. Let $W\subseteq\mathbb F_3^c$ be the column space of $C$ modulo $3$, and $H$ a matrix over $\mathbb F_3$ with kernel $W$ and full row rank $m=c-\dim W$. Gauss elimination, followed by a permutation of the coordinates (which changes neither $\ell_\infty$ distances nor the problem), gives $H=[\,I_m\mid A\,]$ with entries of $A$ represented in $\{-1,0,1\}$. Then $x\in L_\Gamma$ iff $x\in\Z^c$ and $x_I\equiv-Ax_J\pmod3$, where $I$ is the set of the first $m$ coordinates and $J$ the others. The columns of $G$, namely $3e_i$ ($i\le m$) and $(-Ae_j;e_j)$ ($j\le c-m$), lie in $L_\Gamma$ and are independent, and they generate $L_\Gamma$: for $x\in L_\Gamma$, subtracting $\sum_jx_j(-Ae_j;e_j)$ leaves a vector of $L_\Gamma$ with zero $J$-part, whose $I$-part is divisible by $3$. All steps are polynomial.
+\end{proof}
+\noindent Properties of these instances used below: $3\Z^c\subseteq G\Z^c\subseteq\Z^c$, $\det G=3^m$, and the largest row $\ell_1$ norm $\rho=\max_i\sum_j|G_{ij}|$ is at most $c+2$ (for $m\ge1$ the rows $i\le m$ have norm at most $3+(c-m)$, the others $1$; for $m=0$, $\rho=1$).
+
+\section{From integral lattices to speed sets}\label{sec:red}
+\begin{proposition}[From integral lattices to $\ML_\forall$]\label{prop:pi2red}
+Let $\gamma,\gamma'$ be rationals with $1\le\gamma<\gamma'$, and put $M=\max\bigl(2,\lfloor3\gamma/(\gamma'-\gamma)\rfloor+1\bigr)$ and $\eta=1/M$. Let $G\in\Z^{c\times c}$ be nonsingular, $\Lambda=G\Z^c$, let $e$ be a positive integer with $e\Z^c\subseteq\Lambda$, let $\rho=\max_i\sum_j|G_{ij}|$, let $T$ be a positive multiple of $e$ with $T\ge M\rho$, and let $r>0$ be rational. Put
+\[
+R=[\,T I_c\mid G\,]\in\Z^{c\times2c},\quad B=\begin{pmatrix}-G\\ T I_c\end{pmatrix}\in\Z^{2c\times c},\quad N=\max\bigl(2T+1,\lceil T^2/(\eta r)\rceil\bigr),
+\]
+$v_i=\bigl|\sum_{k=1}^cb_{ik}N^{k-1}\bigr|$ for $1\le i\le2c$, $V=\{v_1,\dots,v_{2c}\}$ and $s=(1+\eta)r/T$. Then the $v_i$ are $2c$ distinct positive integers with $v_i\le cTN^{c-1}$, and with $Z=R[-1,1]^{2c}$:
+\begin{enumerate}
+\item[(a)] $\mu_\infty(\Lambda)/(T+\rho)\le\mu(Z,R\Z^{2c})\le\mu_\infty(\Lambda)/T$ (the lower constant is attained, e.g.\ for $G=3I$ and $G=\mathrm{diag}(3,1)$);
+\item[(b)] if $\mu_\infty(\Lambda)\le r$ then $\frac12-\ML_\forall(V)\le s$;
+\item[(c)] if $\mu_\infty(\Lambda)>\gamma'r$ then $\frac12-\ML_\forall(V)>\gamma s$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Lattice.} $R\Z^{2c}=T\Z^c+\Lambda=\Lambda$, because $T\Z^c\subseteq e\Z^c\subseteq\Lambda$.
+
+\emph{Kernel.} $RB=-TG+GT=0$, and $R$ and $B$ have rank $c$, so $\ker_\R R=B\R^c$.
+
+\emph{Hypotheses of Theorem~\ref{thm:universal} for $B$ (with $d=c$, $n=2c$).} The rows of $-G$ are nonzero and pairwise distinct up to sign, since $G$ is nonsingular; the rows $Te_k$ are nonzero and pairwise distinct up to sign; and a row of $-G$ is not equal to $\pm Te_k$ because all entries of $G$ have absolute value at most $\rho\le T/M\le T/2<T$. Further $\max|b_{ik}|=T$, so $N\ge2T+1>2\max|b_{ik}|$, and $c_B=\max_i\sum_{k<c}|b_{ik}|\le T$ (a row of $-G$ contributes at most $\rho\le T$; a row $Te_k$ contributes $T$ or $0$). By Theorem~\ref{thm:universal} the $v_i$ are distinct positive integers; each is at most $\sum_k|b_{ik}|N^{k-1}\le cTN^{c-1}$.
+
+\emph{Body.} Put $Q=[-1,1]^c$. Then $Z=TQ+G[-1,1]^c$, and since $0\in G[-1,1]^c$ and $\|Gy\|_\infty\le\rho\|y\|_\infty$ we have $TQ\subseteq Z\subseteq(T+\rho)Q$. Hence $\|x\|_\infty/(T+\rho)\le\|x\|_Z\le\|x\|_\infty/T$. Taking $\max_x\min_{w\in\Lambda}$ gives (a). For $G=3I$ the body $Z$ is the cube $(T+3)Q$ and $\mu_Z=\frac32/(T+3)$, which is the lower constant; $G=\mathrm{diag}(3,1)$ is similar by separability.
+
+\emph{Transfer.} By Proposition~\ref{prop:geomform}, $\ML_\forall^{(c)}(B)=\frac12-\mu(Z,\Lambda)$, and by Theorem~\ref{thm:universal} together with $c_B/N\le T\eta r/T^2=\eta r/T$,
+\[
+\mu(Z,\Lambda)\ \le\ \tfrac12-\ML_\forall(V)\ \le\ \mu(Z,\Lambda)+\frac{\eta r}T .
+\]
+If $\mu_\infty(\Lambda)\le r$, then by (a) $\frac12-\ML_\forall(V)\le r/T+\eta r/T=s$, which is (b). For (c): $\rho/T\le\eta$, so by (a) $\mu(Z,\Lambda)\ge\mu_\infty(\Lambda)/(T(1+\eta))$. Since $\eta\le\frac12$ we have $(1+\eta)^2\le1+3\eta$, and $3\gamma\eta<\gamma'-\gamma$ by the choice of $M$, hence $\gamma(1+\eta)^2<\gamma'$. If $\mu_\infty(\Lambda)>\gamma'r$ then
+\[
+\tfrac12-\ML_\forall(V)\ \ge\ \mu(Z,\Lambda)\ >\ \frac{\gamma'r}{T(1+\eta)}\ >\ \frac{\gamma(1+\eta)r}{T}=\gamma s .\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Approximating the covering radius of lonely-runner zonotopes is $\Pi_2$-hard]\label{thm:pi2all}
+Let $\gamma\in[1,3/2)$ be rational. The following promise problem is $\Pi_2$-hard under polynomial-time many-one reductions, modulo the $\Pi_2$-hardness of $\Z_3$-group-colouring imported in Theorem~\ref{thm:HRfact}: the input is a set $V$ of distinct positive integers and a rational $s>0$, in binary; yes-instances satisfy $\frac12-\ML_\forall(V)\le s$, no-instances satisfy $\frac12-\ML_\forall(V)>\gamma s$. The same holds for the covering radius $\mu(Z_V)=1-2\ML_\forall(V)$ of the lattice zonotope of $V$ (yes: $\mu(Z_V)\le2s$, no: $\mu(Z_V)>2\gamma s$), and for the covering radius $\mu\bigl(R[-1,1]^{2c},R\Z^{2c}\bigr)$ of the zonotopes $R[-1,1]^{2c}$ with $R\in\Z^{c\times2c}$ an integer matrix of rank $c$ (input $R$ and a rational $s'>0$; yes: $\le s'$, no: $>\gamma s'$).
+
+Moreover, for $\gamma>1$ there is a constant $M=M(\gamma)$ (the one of Proposition~\ref{prop:pi2red} for $\gamma'=(\gamma+\frac32)/2$) such that the instances produced have $n=2c$ speeds and an inverse-polynomial additive gap: a graph $\Gamma$ with $c$ edges is mapped to $(V,\theta)$ with $\ML_\forall(V)\ge\theta$ if $\Gamma$ is $\Z_3$-colourable and $\ML_\forall(V)<\theta-\varepsilon_c$ otherwise, where $\varepsilon_c=(\gamma-1)/(M(c+2)+2)$.
+\end{theorem}
+\begin{proof}
+Put $\gamma'=(\gamma+\frac32)/2$ and let $M,\eta$ be as in Proposition~\ref{prop:pi2red}. Given a graph $\Gamma$ with $c$ edges, compute the matrix $G$ of Theorem~\ref{thm:HRfact} and take $r=1$, $e=3$ (indeed $3\Z^c\subseteq G\Z^c$), $\rho=\rho(G)\le c+2$, $T=3\lceil M\rho/3\rceil$, so that $M\rho\le T\le M\rho+2\le M(c+2)+2$, and let $(V,s)$ be given by Proposition~\ref{prop:pi2red}; here $\eta r=1/M$, $N=\max(2T+1,MT^2)=MT^2$ and $s=(1+\eta)/T$. If $\Gamma$ is $\Z_3$-colourable then $\mu_\infty(G\Z^c)\le1=r$ and (b) gives a yes-instance; otherwise $\mu_\infty(G\Z^c)=\frac32>\gamma'r$ and (c) gives a no-instance. The map is computable in polynomial time: $T$ is polynomial in $c$, $N=MT^2$ has $O(\log c)$ bits, and every $v_i\le cTN^{c-1}$ has $O(c\log c)$ bits. This proves the first claim. For the additive form put $\theta=\frac12-s$: the no-instances satisfy $\ML_\forall(V)<\frac12-\gamma s=\theta-(\gamma-1)s$, and $(\gamma-1)s>(\gamma-1)/T\ge\varepsilon_c$.
+
+For $\mu(Z_V)$: $\ML_\forall$ is unchanged when $V$ is divided by $\gcd V$ (substitute $t\mapsto t\gcd V$), and $\mu(Z_V)=1-2\ML_\forall(V)$ by Proposition~\ref{prop:geomform}, so the factor $2$ is the same in both thresholds. For the third form, Proposition~\ref{prop:pi2red}(a) gives, for yes-instances, $\mu(Z,\Lambda)\le r/T$ and, in the no-case, $\mu(Z,\Lambda)\ge\mu_\infty(\Lambda)/(T+\rho)>\gamma'r/(T(1+\eta))>\gamma r/T$; take $s'=r/T$ (Theorem~\ref{thm:universal} is not needed for this form).
+\end{proof}
+
+\noindent The zonotopes of Proposition~\ref{prop:pi2red} lie between $TQ$ and $(T+\rho)Q$ with $Q=[-1,1]^c$, within a factor $1+\eta$ of a cube, so the hardness is carried by the lattice $\Lambda$ rather than by the shape of the body.
+
+\begin{remark}[What Theorem~\ref{thm:pi2all} does and does not say]\label{rem:pi2all}
+\textup{(1)} \emph{Which gap.} The gap is multiplicative in $\frac12-\ML_\forall(V)$, equivalently in $\mu(Z_V)$, not in $\ML_\forall(V)$ itself: in the instances produced, $s=(1+\eta)/T$ is small, so the thresholds $\frac12-s$ and $\frac12-\gamma s$ for $\ML_\forall(V)$ both lie close to $\frac12$ and their ratio is $1+O(s)$. For $\ML_\forall(V)$ the theorem gives an \emph{additive} gap $(\gamma-1)s\ge\varepsilon_c$, inverse-polynomial in the number $n=2c$ of speeds, so deciding $\ML_\forall(V)\ge\theta$ is $\Pi_2$-hard even with the promise $\ML_\forall(V)\ge\theta$ or $\ML_\forall(V)<\theta-\varepsilon_c$. We do not obtain a relative gap for $\ML_\forall$ itself.
+\textup{(2)} \emph{Why the exponent.} The choice of $T$ as a multiple of the exponent $e$ of $\Z^c/\Lambda$, which is at most $3$ in the instances of Theorem~\ref{thm:HRfact}, rather than of the determinant $D=3^m$ (also admissible, since $e\mid D$), is what makes $T$, and with it $1/\varepsilon_c$, polynomial in $c$; with $T=MD\rho$ one gets the same theorem but an additive gap of order $3^{-m}$, and $m\ge c-k+1$ for a graph with $k$ vertices.
+\textup{(3)} \emph{Weak hardness.} The speeds have magnitude about $N^{c-1}$, exponential in $n$, and polynomial bit length. If the membership sketch of Remark~\ref{rem:allmember} were completed, the version with speeds bounded by a polynomial in the input length would lie in coNP, so strong $\Pi_2$-hardness would imply $\Pi_2\subseteq\mathrm{coNP}$; weak hardness is the expected form.
+\textup{(4)} \emph{No completeness.} We do not prove membership in $\Pi_2$; the theorem says $\Pi_2$-hard, not $\Pi_2$-complete.
+\textup{(5)} \emph{Dependencies.} The proof uses Proposition~\ref{prop:geomform} and Theorem~\ref{thm:universal} (proved here) and, as black boxes, the $\ell_\infty$ case of \cite{HavivRegev} together with the $\Pi_2$-hardness of $\Z_3$-group-colouring that \cite{HavivRegev} cite and we did not read \cite{KralNejedly}; the identification of $Z_V$ with the zonotope of \cite[(4.2)]{CMNS} enters only the second form. Only $p=\infty$ is used; the constant $3/2$ is theirs, and for the Euclidean norm their result gives nothing. The statement is as reliable as these inputs, and it is not formalised in Lean.
+\end{remark}
+
+\begin{remark}[Sizes]\label{rem:sizes}
+For a graph $\Gamma$ with $c$ edges the instance of Theorem~\ref{thm:pi2all} has $n=2c$ speeds, time of dimension $c$, $T\le M(c+2)+2$, $N=MT^2$ and $s=(1+\eta)/T$, with $M=M(\gamma)$ a constant. The largest speed is at most $cTN^{c-1}=\exp(O(c\log c))$, so each speed has $O(c\log c)$ bits. The threshold $s$ is of order $1/c$, and the additive gap for $\ML_\forall$ is of order $1/c$ as well. Nothing in the construction uses the structure of the graph beyond $A\in\{-1,0,1\}^{m\times(c-m)}$.
+\end{remark}
+
+\section{Checks}\label{sec:checks}
+The following checks were made with exact integer arithmetic (Rust, $128$-bit integers); they test the statements above on instances and are not part of the proofs. (i) For $450$ random matrices $G$ of the form of Theorem~\ref{thm:HRfact} ($c=2,\dots,6$) and three pairs $(\gamma,\gamma')$: $\det G=3^m$, $\rho\le c+2$, the lattice $R\Z^{2c}$ equals $G\Z^c$ for $T$ a multiple of $3$ and differs from it for $T+1$ whenever $m\ge1$, $RB=0$, the rows of $B$ are nonzero and pairwise distinct up to sign, $c_B\le T$, and the speeds are positive, distinct and at most $cTN^{c-1}$ when their bit length is below $120$; no failure. (ii) For $400$ random graphs with at most $7$ edges, the matrix $G$ obtained by Gauss elimination over $\mathbb F_3$ has residue set equal to the column space of $C$ modulo $3$ and $\det G=3^m$, and brute-force group-colourability agrees with $\mu_\infty(G\Z^c)\le1$, every non-colourable graph having $\mu_\infty=\frac32$ (this tests the second half of Theorem~\ref{thm:HRfact}). (iii) For $c=2$, $T\in\{6,9\}$ and $N\le100$, with $G\in\{\mathrm{diag}(3,1),\ 3I,\ \left(\begin{smallmatrix}3&-1\\0&1\end{smallmatrix}\right)\}$, the quantity $\frac12-\ML_\forall(V)$ was bracketed by exact evaluation of $\min_t\max_i$ at rational points with a Lipschitz bound of width about $0.02$, and $\mu(Z,\Lambda)$ by exact gauges of the zonogon; in all six cases $\mu(Z,\Lambda)\le\frac12-\ML_\forall(V)\le\mu(Z,\Lambda)+c_B/N$ is compatible with the brackets and the sandwich of Proposition~\ref{prop:pi2red}(a) holds. A control with the lattice replaced by $\Z^2$ fails both tests, as it must. The tests of the actual reduction instances were not possible: their speeds are too large, and their gaps too small at small scale.
+
+\section{Membership, the shifted conjecture, and open questions}\label{sec:rest}
+\begin{remark}[Membership: a sketch]\label{rem:allmember}
+This is a sketch and not a proof. The function $F(s)=\max_t\min_i\dist{tv_i+s_i}$ is piecewise linear on the torus of shifts and invariant under $s\mapsto s+\tau v$, so its arrangement has the lineality direction $\R v$ and its vertices exist only after fixing one coordinate. The breaks lie on the hyperplanes obtained by eliminating $t$ from two of the equations $tv_i+s_i\in\frac12\Z$, $t(v_i\pm v_j)+s_i\pm s_j\in\Z$; we have not proved that this list is complete. Granting it, the minimum is attained at a vertex of the quotient arrangement, with rational coordinates of bit length $O(n\log\max V)$. For fixed $s$, the function $t\mapsto\min_i\dist{tv_i+s_i}$ is $1$-periodic and piecewise linear with breaks where $tv_i+s_i\in\frac12\Z$ or $t(v_i\pm v_j)+s_i\pm s_j\in\Z$, so $F(s)$ is attained at one of $O(n\sum_iv_i)$ explicit candidate times. This would put ``$\ML_\forall(V)\ge\delta$?'' in $\Pi_2$, and in coNP when $\max V$ is bounded by a polynomial in the input length. A hardness proof for polynomially bounded speeds could then be strong; the complement asks for phases $s_i$ such that the open periodic arc families $\{t:\dist{tv_i+s_i}<\delta\}$ cover the circle. We have no hardness result for polynomially bounded speeds.
+\end{remark}
+
+\begin{remark}[Shifted conjecture: status as we read it]\label{rem:allshift}
+By Proposition~\ref{prop:geomform} and \cite[(4.2)]{CMNS}, $\ML_\forall(V)=\frac12(1-\mu(Z_V))$, so the shifted conjecture is a lower bound on $\ML_\forall$, equivalently an upper bound on the covering radius of $Z_V$. The conjecture holds for $n\le4$ (as recalled in \cite{BCS}, going back to \cite{ACS25}); it is false for $5\le n\le17$ \cite[Thm.~1.8, Prop.~5.14]{BCS} (range as in arXiv version v4), for example $\ML_\forall(\{1,2,3,4,5\})=15/94$ at the starting positions $\frac1{94}(0,46,38,47,72)$; and it is false for every $n\ge95$ \cite[Thm.~2]{Poliakova}, where $\inf_{|V|=n}\ML_\forall(V)\le1/(n+2)$. Writing $1/(n+1+E_n)=\inf_{|V|=n}\ML_\forall(V)$, \cite[Thm.~1]{Poliakova} gives $E_n\ge\lfloor n/287\rfloor$. For $18\le n\le94$ we found no counterexample in these two papers. The elementary bound $\ML_\forall(V)\ge1/(2n)$ and the relation bound (Proposition~\ref{prop:relbound}) are consistent with these statements. We have not re-derived the counterexamples of \cite{BCS,Poliakova}. Theorem~\ref{thm:pi2all} says nothing about which $n$ admit a counterexample.
+\end{remark}
+
+\begin{question}\label{q:open}
+\textup{(1)} Is ``$\ML_\forall(V)\ge\delta$?'' in $\Pi_2$, hence $\Pi_2$-complete (Remark~\ref{rem:allmember} is a sketch)? \textup{(2)} Is it hard, for instance coNP-hard, for speeds bounded by a polynomial in the input length? \textup{(3)} Is there an NP-type or $\Pi_2$-type hard gap with a constant additive gap, or a constant relative gap, for $\ML_\forall$ itself? \textup{(4)} Which of the covering-radius hardness results for lattices in other norms transfer to lattice zonotopes through the construction of Proposition~\ref{prop:pi2red}? \textup{(5)} Is the covering radius of $Z_V$ hard for the Euclidean norm, the case not covered by \cite{HavivRegev}? \textup{(6)} For $18\le n\le94$, does the shifted conjecture fail?
+\end{question}
+
+\section*{Disclosure}
+The constructions, statements and proofs were produced with the assistance of Anthropic's Claude models, which also searched the literature and wrote the exact-arithmetic programs used for checking. The reduction of Theorem~\ref{thm:pi2all} was derived by one model instance; independent instances acting as referees re-derived its constants by hand and checked them by exact computation on random instances of the form of Theorem~\ref{thm:HRfact} and on small analogues of the zonotope identities, and one referee checked the statements about Haviv and Regev against the paper. A later independent AI referee, with exact-arithmetic code, re-derived the arguments (the zonotope normalisation, the example and the gap constants) and re-ran the checks. No human expert has read the text. No AI system is listed as an author; the author directed the work and takes responsibility for it. No result here is formalised in a proof assistant.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ACS25} D.~Alc\'antara, F.~Criado, F.~Santos, \emph{Covering radii of 3-zonotopes and the shifted Lonely Runner Conjecture}, Experimental Mathematics (published online 7 May 2026), 1--14, doi:10.1080/10586458.2026.2651085; arXiv:2506.13379.
+\bibitem{BeckHostenSchymura} M.~Beck, S.~Ho\c{s}ten, M.~Schymura, \emph{Lonely runner polyhedra}, Integers 19 (2019), Article A29; arXiv:1606.01783.
+\bibitem{BennettLy} H.~Bennett, P.~Ly, \emph{Hardness of the binary covering radius problem in large $\ell_p$ norms}, arXiv:2603.03219 (v1 3 March 2026, v2 9 March 2026).
+\bibitem{BCS} M.~Blanco, F.~Criado, F.~Santos, \emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture}, arXiv:2603.24784 (v4, 24 October 2026; title as in that version; the range $5\le n\le17$ is that of this arXiv version, and the journal version may state a different range).
+\bibitem{CMNS} J.~Cslovjecsek, R.~D.~Malikiosis, M.~Nasz\'odi, M.~Schymura, \emph{Computing the covering radius of a polytope with an application to lonely runners}, Combinatorica 42 (2022), no.~4, 463--490, doi:10.1007/s00493-020-4633-8; arXiv:2009.12080.
+\bibitem{GritzmannTheobald} P.~Gritzmann, T.~Theobald, \emph{On the complexity of visibility problems with moving viewpoints}, in: J.~E.~Goodman, J.~Pach, E.~Welzl (eds.), Combinatorial and Computational Geometry, MSRI Publications, Cambridge University Press, 2005, pp.~377--398.
+\bibitem{GMR} V.~Guruswami, D.~Micciancio, O.~Regev, \emph{The complexity of the covering radius problem}, Comput.\ Complexity 14 (2005), no.~2, 90--121, doi:10.1007/s00037-005-0193-y.
+\bibitem{HenzeMalikiosis} M.~Henze, R.~D.~Malikiosis, \emph{On the covering radius of lattice zonotopes and its relation to view-obstructions and the lonely runner conjecture}, Aequationes Math.\ 91 (2017), no.~2, 331--352; arXiv:1609.01939.
+\bibitem{HavivRegev} I.~Haviv, O.~Regev, \emph{Hardness of the covering radius problem on lattices}, Chicago J.\ Theoret.\ Comput.\ Sci.\ 2012, Article~4, pp.~1--12, doi:10.4086/cjtcs.2012.004 (published 11 August 2012).
+\bibitem{Kannan92} R.~Kannan, \emph{Lattice translates of a polytope and the Frobenius problem}, Combinatorica 12 (1992), no.~2, 161--177, doi:10.1007/BF01204720.
+\bibitem{KralNejedly} D.~Kr\'al', P.~Nejedl\'y, \emph{Group coloring and list group coloring are $\Pi_2^{\mathrm P}$-complete}, in: Mathematical Foundations of Computer Science 2004 (MFCS 2004), Lecture Notes in Computer Science, Springer, 2004, pp.~274--286, doi:10.1007/978-3-540-28629-5\_19 (cited as read by Haviv and Regev \cite{HavivRegev}; not read by us).
+\bibitem{NPLonely} V.~Bonfioli, \emph{Deciding loneliness is NP-complete: exact values, inapproximability and coprime speeds}, technical report in the archive of the Lonely Runner programme, version 1.2.1, doi:10.5281/zenodo.25549988 (concept doi:10.5281/zenodo.25525017).
+\bibitem{Poliakova} D.~Poliakova, \emph{More (shifted) runners, less loneliness}, arXiv:2609.23952 (v1, 20 September 2026).
+\end{thebibliography}
+\end{document}

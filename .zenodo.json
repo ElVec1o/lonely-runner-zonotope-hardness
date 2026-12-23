@@ -1,0 +1,31 @@
+{
+ "title": "Approximating the covering radius of lonely-runner zonotopes is Pi_2-hard in the weak sense",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p>For positive integers V = {v_1,...,v_n} let ML_forall(V) = min over starting positions s of max over t of min over i of the distance from t v_i + s_i to the nearest integer. The quantity 1/2 - ML_forall(V) is half the covering radius of the lattice zonotope of the shifted Lonely Runner Conjecture. The paper shows that the covering radii of a class of lattice zonotopes are, up to exponentially small error, values of ML_forall of explicit speed sets, and deduces from the sup-norm case of a theorem of Haviv and Regev (which rests on the Pi_2-hardness of Z_3-group-colouring of Kral and Nejedly) that approximating 1/2 - ML_forall(V) within any factor below 3/2 is Pi_2-hard. The hardness is weak (speeds of exponential size); membership in Pi_2 is only sketched. Nothing is formalised in a proof assistant. Not peer reviewed; no human expert has read the paper. Code is licensed Apache-2.0 and text CC-BY-4.0 (see LICENSE.md). The results of the Lonely Runner programme used here are in the archive 'Deciding loneliness is NP-complete: papers, Lean 4 sources and exact checks' (version 1.2.1, DOI 10.5281/zenodo.25549988; concept DOI 10.5281/zenodo.25525017). AI systems (Anthropic's Claude models) produced theory, referee checks, code and text under the direction of the author, Vico Bonfioli, who takes responsibility; no AI system is an author.</p>",
+ "creators": [
+  {
+   "name": "Bonfioli, Vico"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "version": "1.0.0",
+ "access_right": "open",
+ "related_identifiers": [
+  {
+   "relation": "isDerivedFrom",
+   "identifier": "10.5281/zenodo.25525017",
+   "scheme": "doi",
+   "resource_type": "publication-preprint"
+  }
+ ],
+ "keywords": [
+  "lonely runner conjecture",
+  "shifted lonely runner conjecture",
+  "covering radius",
+  "lattice zonotopes",
+  "Pi_2-hardness",
+  "hardness of approximation",
+  "polynomial hierarchy"
+ ]
+}

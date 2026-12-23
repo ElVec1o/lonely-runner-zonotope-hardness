@@ -1,0 +1,6 @@
+Version 1.0.0: first assembly.
+- paper/paper.tex, paper/paper.pdf: the paper "Approximating the covering radius of lonely-runner zonotopes is Pi_2-hard in the weak
+  sense" (10 pages), recompiled with latexmk until stable (no warnings, no overfull boxes, no undefined references).
+  The reference to the archive was updated to version 1.2.1 (version DOI 10.5281/zenodo.25549988, concept DOI 10.5281/zenodo.25525017).
+- No Lean files: the paper formalises nothing. No computation files are included; constants in the paper were checked by exact computation
+  outside this repository.
