@@ -1,0 +1,5 @@
+V=[1, 2, 3] BB level=13 survivors=5470 ML_forall in [0.249954, 16385/65536=0.250015] (ub attained at s=p/16384 p=[1, 1]); vertex-enum min over survivor region = 1/4 = 0.250000 (460 vertices evaluated) (vertex value strictly improves BB ub)
+   expected 1/4 : vertex value equal=true within BB bracket=true
+V=[1, 2, 3, 4] BB level=10 survivors=2484 ML_forall in [0.199609, 2049/10240=0.200098] (ub attained at s=p/2048 p=[1, 1, 1]); vertex-enum min over survivor region = 1/5 = 0.200000 (300352 vertices evaluated) (vertex value strictly improves BB ub)
+   expected 1/5 : vertex value equal=true within BB bracket=true
+two-speed formula ML_forall = 1/2 - gcd/(2(a+b)) on all pairs <=12: 0 of 66 mismatched (vertex min and BB bracket)

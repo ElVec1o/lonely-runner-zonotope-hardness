@@ -1,3 +1,19 @@
+Version 1.1.0: membership, completeness, withdrawn vertex claim, reproducibility code.
+- Title: "Pi_2-hard" becomes "Pi_2-complete" (weak sense). Paper 14 pages (was 10), recompiled with latexmk until stable (no warnings,
+  no overfull boxes, no undefined references).
+- New Section 6: Theorem M (membership of "ML_forall(V) >= delta?" in Pi_2 by open cells of an endpoint arrangement; witness size from
+  Schrijver Thm 10.2; unary speeds: coNP), Theorem Md (lattice zonotopes of any dimension, modulo the standard fact that a chirotope
+  determines the covectors), Corollary P (Pi_2-completeness of the exact language, the promise problem, the covering-radius forms;
+  strong hardness impossible unless Pi_2 is in coNP). Added "What is imported" paragraph; related-work credit to Guruswami-Micciancio-Regev,
+  Haviv-Regev, Bennett-Ly, Vallentin; precision note on the Haviv-Regev statement versus lattice zonotopes.
+- Removed Remark "Membership: a sketch" and its claim that the minimum of ML over starting positions is at a vertex of the pair-elimination
+  arrangement (unsupported; exact computation contradicts it on 13 of 126 small sets): replaced by Remark "The minimiser ... is not claimed
+  to be a vertex". Rewrote Remark on what the main theorem does and does not say (items 3-5) and Question 1 (answered) and 2 (partly).
+- The values for {1,N,N+1} (5/18, 3/10, 13/42) are now stated as exact-evaluation upper bounds with certified lower bounds (width below 6e-5).
+- New directory code/: testc.rs (exact evaluation, certified branch and bound, vertex enumeration, rational grid), driver scripts, outputs,
+  table of the 126 sets, code/README.md.
+- Disclosure extended; metadata (CITATION.cff, .zenodo.json, README.md) updated to 1.1.0. The version DOI of 1.1.0 is added in a follow-up commit.
+
 Version 1.0.0: first assembly.
 - paper/paper.tex, paper/paper.pdf: the paper "Approximating the covering radius of lonely-runner zonotopes is Pi_2-hard in the weak
   sense" (10 pages), recompiled with latexmk until stable (no warnings, no overfull boxes, no undefined references).

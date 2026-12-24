@@ -1,0 +1,7 @@
+
+V=[1, 7, 8] BB level=13 survivors=5750 ML_forall in [0.299943, 3/10=0.300000] (ub attained at s=p/2 p=[1, 1]); vertex-enum min over survivor region = 3/10 = 0.300000 (228 vertices evaluated) 
+
+V=[1, 10, 11] BB level=13 survivors=6402 ML_forall in [0.309466, 13/42=0.309524] (ub attained at s=p/2 p=[1, 1]); vertex-enum min over survivor region = 13/42 = 0.309524 (230 vertices evaluated) 
+
+/bin/bash: line 4:  3565 Terminated: 15          $B/testc set ${s%%:*} ${s##*:}
+V=[1,7,8] ... (see above); the [1,2,3,4,5] request was an accidental run (d=4 unsupported), killed

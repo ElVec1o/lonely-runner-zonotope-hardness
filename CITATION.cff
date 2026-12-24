@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this paper, please cite it as below."
-title: "Approximating the covering radius of lonely-runner zonotopes is Pi_2-hard in the weak sense"
+title: "Approximating the covering radius of lonely-runner zonotopes is Pi_2-complete in the weak sense"
 abstract: >-
-  For positive integers V = {v_1,...,v_n} let ML_forall(V) = min over starting positions s of max over t of min over i of the distance from t v_i + s_i to the nearest integer. The quantity 1/2 - ML_forall(V) is half the covering radius of the lattice zonotope of the shifted Lonely Runner Conjecture. The paper shows that the covering radii of a class of lattice zonotopes are, up to exponentially small error, values of ML_forall of explicit speed sets, and deduces from the sup-norm case of a theorem of Haviv and Regev (which rests on the Pi_2-hardness of Z_3-group-colouring of Kral and Nejedly) that approximating 1/2 - ML_forall(V) within any factor below 3/2 is Pi_2-hard. The hardness is weak (speeds of exponential size); membership in Pi_2 is only sketched. Nothing is formalised in a proof assistant.
+  For positive integers V = {v_1,...,v_n} let ML_forall(V) = min over starting positions s of max over t of min over i of the distance from t v_i + s_i to the nearest integer. The quantity 1/2 - ML_forall(V) is half the covering radius of the lattice zonotope of the shifted Lonely Runner Conjecture. The paper shows that the covering radii of a class of lattice zonotopes are, up to exponentially small error, values of ML_forall of explicit speed sets, and deduces from the sup-norm case of a theorem of Haviv and Regev (which rests on the Pi_2-hardness of Z_3-group-colouring of Kral and Nejedly) that approximating 1/2 - ML_forall(V) within any factor below 3/2 is Pi_2-hard. The hardness is weak (speeds of exponential size). Version 1.1.0 also proves that the decision problem ML_forall(V) >= delta lies in Pi_2 for speeds in binary, by an arrangement argument on open cells with witness size from Schrijver's vertex-complexity bound (for general lattice zonotopes this uses in addition the standard fact that a chirotope determines the covectors), so that the gap problem, the exact decision problem and the approximation of the covering radius are Pi_2-complete in the weak sense, modulo the imported hardness theorem; with speeds in unary the problem is in coNP. That the covering radius problem is in Pi_2 is the standard pattern for lattices (Guruswami, Micciancio and Regev); the content here is the witness-size argument in this setting. Nothing is formalised in a proof assistant.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     alias: ElVec1o
 license: CC-BY-4.0
-version: 1.0.0
-date-released: 2026-12-23
+version: 1.1.0
+date-released: 2026-12-24
 repository-code: "https://github.com/ElVec1o/lonely-runner-zonotope-hardness"
 references:
   - type: software
@@ -24,7 +24,7 @@ references:
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25553524
-    description: Version 1.0.0
+    description: Version 1.0.0 (superseded by 1.1.0)
   - type: doi
     value: 10.5281/zenodo.25553523
     description: Concept DOI (all versions)

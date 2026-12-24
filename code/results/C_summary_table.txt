@@ -1,0 +1,126 @@
+[1, 2, 3, 4] lb=0.199219 vertex=1/5=0.200000 BBub=0.200195 improves
+[1, 2, 3, 5] lb=0.213449 vertex=3/14=0.214286 BBub=0.214425 improves
+[1, 2, 3, 6] lb=0.213449 vertex=3/14=0.214286 BBub=0.214425 improves
+[1, 2, 3, 7] lb=0.224976 vertex=7/31=0.225806 BBub=0.225952 improves
+[1, 2, 3, 8] lb=0.221354 vertex=2/9=0.222222 BBub=0.222331 improves
+[1, 2, 3] lb=0.249954 vertex=1/4=0.250000 BBub=0.250015 improves
+[1, 2, 4, 5] lb=0.221354 vertex=2/9=0.222222 BBub=0.222331 improves
+[1, 2, 4, 6] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[1, 2, 4, 7] lb=0.249146 vertex=1/4=0.250000 BBub=0.250122 improves
+[1, 2, 4, 8] lb=0.265842 vertex=4/15=0.266667 BBub=0.266819 improves
+[1, 2, 4] lb=0.285669 vertex=3511/12288=0.285726 BBub=0.285726 no-improve
+[1, 2, 5, 6] lb=0.229980 vertex=3/13=0.230769 BBub=0.230957 improves
+[1, 2, 5, 7] lb=0.222534 vertex=1831/8192=0.223511 BBub=0.223511 no-improve
+[1, 2, 5, 8] lb=0.229868 vertex=3/13=0.230769 BBub=0.230844 improves
+[1, 2, 5] lb=0.285662 vertex=2/7=0.285714 BBub=0.285723 improves
+[1, 2, 6, 7] lb=0.249146 vertex=1/4=0.250000 BBub=0.250122 improves
+[1, 2, 6, 8] lb=0.257254 vertex=8/31=0.258065 BBub=0.258092 improves
+[1, 2, 6] lb=0.285662 vertex=2/7=0.285714 BBub=0.285723 improves
+[1, 2, 7, 8] lb=0.265755 vertex=4/15=0.266667 BBub=0.266732 improves
+[1, 2, 7] lb=0.304298 vertex=39893/131072=0.304359 BBub=0.304359 no-improve
+[1, 2, 8] lb=0.299951 vertex=3/10=0.300000 BBub=0.300012 improves
+[1, 3, 4, 5] lb=0.213449 vertex=3/14=0.214286 BBub=0.214425 improves
+[1, 3, 4, 6] lb=0.199219 vertex=1/5=0.200000 BBub=0.200195 improves
+[1, 3, 4, 7] lb=0.199219 vertex=1/5=0.200000 BBub=0.200195 improves
+[1, 3, 4, 8] lb=0.226385 vertex=5/22=0.227273 BBub=0.227362 improves
+[1, 3, 4] lb=0.285662 vertex=2/7=0.285714 BBub=0.285723 improves
+[1, 3, 5, 6] lb=0.226385 vertex=5/22=0.227273 BBub=0.227362 improves
+[1, 3, 5, 7] lb=0.237891 vertex=1223/5120=0.238867 BBub=0.238867 no-improve
+[1, 3, 5, 8] lb=0.240479 vertex=989/4096=0.241455 BBub=0.241455 no-improve
+[1, 3, 5] lb=0.312439 vertex=5/16=0.312500 BBub=0.312500 no-improve
+[1, 3, 6, 7] lb=0.241089 vertex=1983/8192=0.242065 BBub=0.242065 no-improve
+[1, 3, 6, 8] lb=0.249268 vertex=1/4=0.250000 BBub=0.250244 improves
+[1, 3, 6] lb=0.333287 vertex=1/3=0.333333 BBub=0.333344 improves
+[1, 3, 7, 8] lb=0.236719 vertex=1217/5120=0.237695 BBub=0.237695 no-improve
+[1, 3, 7] lb=0.312447 vertex=5/16=0.312500 BBub=0.312500 no-improve
+[1, 3, 8] lb=0.333279 vertex=1/3=0.333333 BBub=0.333340 improves
+[1, 4, 5, 6] lb=0.221354 vertex=2/9=0.222222 BBub=0.222331 improves
+[1, 4, 5, 7] lb=0.239095 vertex=1475/6144=0.240072 BBub=0.240072 no-improve
+[1, 4, 5, 8] lb=0.249186 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[1, 4, 5] lb=0.277724 vertex=5/18=0.277778 BBub=0.277778 no-improve
+[1, 4, 6, 7] lb=0.249146 vertex=1/4=0.250000 BBub=0.250122 improves
+[1, 4, 6, 8] lb=0.269531 vertex=277/1024=0.270508 BBub=0.270508 no-improve
+[1, 4, 6] lb=0.299951 vertex=3/10=0.300000 BBub=0.300012 improves
+[1, 4, 7, 8] lb=0.265755 vertex=4/15=0.266667 BBub=0.266732 improves
+[1, 4, 7] lb=0.318126 vertex=7/22=0.318182 BBub=0.318182 no-improve
+[1, 4, 8] lb=0.333293 vertex=1/3=0.333333 BBub=0.333354 improves
+[1, 5, 6, 7] lb=0.226385 vertex=5/22=0.227273 BBub=0.227273 no-improve
+[1, 5, 6, 8] lb=0.229868 vertex=3/13=0.230769 BBub=0.230844 improves
+[1, 5, 6] lb=0.285662 vertex=2/7=0.285714 BBub=0.285723 improves
+[1, 5, 7, 8] lb=0.229868 vertex=3/13=0.230769 BBub=0.230844 improves
+[1, 5, 7] lb=0.312447 vertex=5/16=0.312500 BBub=0.312508 improves
+[1, 5, 8] lb=0.330132 vertex=48689/147456=0.330193 BBub=0.330193 no-improve
+[1, 6, 7, 8] lb=0.229868 vertex=3/13=0.230769 BBub=0.230844 improves
+[1, 6, 7] lb=0.307636 vertex=4/13=0.307692 BBub=0.307697 improves
+[1, 6, 8] lb=0.333279 vertex=1/3=0.333333 BBub=0.333340 improves
+[1, 7, 8] lb=0.299943 vertex=3/10=0.300000 BBub=0.300000 no-improve
+[2, 3, 4, 5] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[2, 3, 4, 6] lb=0.249268 vertex=1/4=0.250000 BBub=0.250244 improves
+[2, 3, 4, 7] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[2, 3, 4, 8] lb=0.275195 vertex=8/29=0.275862 BBub=0.276172 improves
+[2, 3, 4] lb=0.299963 vertex=3/10=0.300000 BBub=0.300024 improves
+[2, 3, 5, 6] lb=0.226385 vertex=5/22=0.227273 BBub=0.227362 improves
+[2, 3, 5, 7] lb=0.207357 vertex=5/24=0.208333 BBub=0.208333 no-improve
+[2, 3, 5, 8] lb=0.226385 vertex=5/22=0.227273 BBub=0.227362 improves
+[2, 3, 5] lb=0.285671 vertex=2/7=0.285714 BBub=0.285714 no-improve
+[2, 3, 6, 7] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[2, 3, 6, 8] lb=0.265803 vertex=4/15=0.266667 BBub=0.266779 improves
+[2, 3, 6] lb=0.333293 vertex=1/3=0.333333 BBub=0.333350 improves
+[2, 3, 7, 8] lb=0.265755 vertex=4/15=0.266667 BBub=0.266732 improves
+[2, 3, 7] lb=0.333286 vertex=1/3=0.333333 BBub=0.333347 improves
+[2, 3, 8] lb=0.318126 vertex=7/22=0.318182 BBub=0.318182 no-improve
+[2, 4, 5, 6] lb=0.249268 vertex=1/4=0.250000 BBub=0.250244 improves
+[2, 4, 5, 7] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[2, 4, 5, 8] lb=0.278320 vertex=143/512=0.279297 BBub=0.279297 no-improve
+[2, 4, 5] lb=0.315742 vertex=46567/147456=0.315803 BBub=0.315803 no-improve
+[2, 4, 6, 7] lb=0.249240 vertex=1/4=0.250000 BBub=0.250217 improves
+[2, 4, 6, 8] lb=0.199219 vertex=1/5=0.200000 BBub=0.200195 improves
+[2, 4, 6] lb=0.249954 vertex=1/4=0.250000 BBub=0.250015 improves
+[2, 4, 7, 8] lb=0.277018 vertex=5/18=0.277778 BBub=0.277995 improves
+[2, 4, 7] lb=0.319946 vertex=5243/16384=0.320007 BBub=0.320007 no-improve
+[2, 4, 8] lb=0.285669 vertex=3511/12288=0.285726 BBub=0.285726 no-improve
+[2, 5, 6, 7] lb=0.249023 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[2, 5, 6, 8] lb=0.270282 vertex=3611/13312=0.271259 BBub=0.271259 no-improve
+[2, 5, 6] lb=0.346113 vertex=11343/32768=0.346161 BBub=0.346161 no-improve
+[2, 5, 7, 8] lb=0.259315 vertex=3465/13312=0.260291 BBub=0.260291 no-improve
+[2, 5, 7] lb=0.291606 vertex=7/24=0.291667 BBub=0.291667 no-improve
+[2, 5, 8] lb=0.346098 vertex=9/26=0.346154 BBub=0.346154 no-improve
+[2, 6, 7, 8] lb=0.268329 vertex=7/26=0.269231 BBub=0.269306 improves
+[2, 6, 7] lb=0.346098 vertex=9/26=0.346154 BBub=0.346154 no-improve
+[2, 6, 8] lb=0.285662 vertex=2/7=0.285714 BBub=0.285723 improves
+[2, 7, 8] lb=0.366610 vertex=11/30=0.366667 BBub=0.366667 no-improve
+[3, 4, 5, 6] lb=0.253551 vertex=2867/11264=0.254528 BBub=0.254528 no-improve
+[3, 4, 5, 7] lb=0.252170 vertex=2333/9216=0.253147 BBub=0.253147 no-improve
+[3, 4, 5, 8] lb=0.259983 vertex=6/23=0.260870 BBub=0.260959 improves
+[3, 4, 5] lb=0.333279 vertex=1/3=0.333333 BBub=0.333340 improves
+[3, 4, 6, 7] lb=0.258464 vertex=7/27=0.259259 BBub=0.259440 improves
+[3, 4, 6, 8] lb=0.276953 vertex=5/18=0.277778 BBub=0.277930 improves
+[3, 4, 6] lb=0.333287 vertex=1/3=0.333333 BBub=0.333348 improves
+[3, 4, 7, 8] lb=0.249121 vertex=1/4=0.250000 BBub=0.250000 no-improve
+[3, 4, 7] lb=0.299945 vertex=3/10=0.300000 BBub=0.300006 improves
+[3, 4, 8] lb=0.333293 vertex=1/3=0.333333 BBub=0.333354 improves
+[3, 5, 6, 7] lb=0.284979 vertex=2/7=0.285714 BBub=0.285889 improves
+[3, 5, 6, 8] lb=0.265803 vertex=4/15=0.266667 BBub=0.266779 improves
+[3, 5, 6] lb=0.333290 vertex=1/3=0.333333 BBub=0.333351 improves
+[3, 5, 7, 8] lb=0.264355 vertex=2717/10240=0.265332 BBub=0.265332 no-improve
+[3, 5, 7] lb=0.333272 vertex=1/3=0.333333 BBub=0.333333 no-improve
+[3, 5, 8] lb=0.307636 vertex=4/13=0.307692 BBub=0.307697 improves
+[3, 6, 7, 8] lb=0.284877 vertex=2/7=0.285714 BBub=0.285854 improves
+[3, 6, 7] lb=0.333290 vertex=1/3=0.333333 BBub=0.333351 improves
+[3, 6, 8] lb=0.333287 vertex=1/3=0.333333 BBub=0.333348 improves
+[3, 7, 8] lb=0.349945 vertex=7/20=0.350000 BBub=0.350006 improves
+[4, 5, 6, 7] lb=0.267415 vertex=103/384=0.268229 BBub=0.268229 no-improve
+[4, 5, 6, 8] lb=0.284877 vertex=2/7=0.285714 BBub=0.285854 improves
+[4, 5, 6] lb=0.333299 vertex=1/3=0.333333 BBub=0.333333 no-improve
+[4, 5, 7, 8] lb=0.272106 vertex=3/11=0.272727 BBub=0.273082 improves
+[4, 5, 7] lb=0.363598 vertex=4/11=0.363636 BBub=0.363636 no-improve
+[4, 5, 8] lb=0.333293 vertex=1/3=0.333333 BBub=0.333354 improves
+[4, 6, 7, 8] lb=0.286358 vertex=3825/13312=0.287335 BBub=0.287335 no-improve
+[4, 6, 7] lb=0.361647 vertex=77041/212992=0.361708 BBub=0.361708 no-improve
+[4, 6, 8] lb=0.299963 vertex=3/10=0.300000 BBub=0.300024 improves
+[4, 7, 8] lb=0.333293 vertex=1/3=0.333333 BBub=0.333354 improves
+[5, 6, 7, 8] lb=0.284877 vertex=2/7=0.285714 BBub=0.285854 improves
+[5, 6, 7] lb=0.346098 vertex=9/26=0.346154 BBub=0.346154 no-improve
+[5, 6, 8] lb=0.357091 vertex=5/14=0.357143 BBub=0.357152 improves
+[5, 7, 8] lb=0.374944 vertex=3/8=0.375000 BBub=0.375000 no-improve
+[6, 7, 8] lb=0.346102 vertex=9/26=0.346154 BBub=0.346163 improves
