@@ -23,6 +23,9 @@ references:
     notes: "Archive concept DOI; version 1.2.1 is 10.5281/zenodo.25549988."
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25604679
+    description: Version 1.1.0
+  - type: doi
     value: 10.5281/zenodo.25553524
     description: Version 1.0.0 (superseded by 1.1.0)
   - type: doi

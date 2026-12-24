@@ -26,7 +26,7 @@ For positive integers V = {v_1,...,v_n} let ML_forall(V) = min over starting pos
 
 ## Relation to other deposits (DOI chain)
 
-- This repository, version 1.1.0: the version DOI is recorded in a follow-up commit after the Zenodo record exists (concept DOI 10.5281/zenodo.25553523, valid for all versions). Version 1.0.0: version DOI 10.5281/zenodo.25553524.
+- This repository, version 1.1.0: version DOI 10.5281/zenodo.25604679 (concept DOI 10.5281/zenodo.25553523, valid for all versions). Version 1.0.0: version DOI 10.5281/zenodo.25553524.
 - The results of the Lonely Runner programme used by the paper (identifiers of `RESULTS.md`, theorems and checks) are in the archive
   "Deciding loneliness is NP-complete: papers, Lean 4 sources and exact checks", version 1.2.1, version DOI 10.5281/zenodo.25549988
   (concept DOI 10.5281/zenodo.25525017), repository https://github.com/ElVec1o/lonely-runner-np-complete. The paper cites the archive only for the related fixed-configuration problem; it uses no result of the archive.
